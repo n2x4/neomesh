@@ -68,6 +68,37 @@ sudo systemctl restart mctomqtt
 sudo journalctl -u mctomqtt -f
 ```
 
+### MQTT observer firmware
+
+If your observer runs the standalone MQTT observer firmware (flashed from [observer.gessaman.com](https://observer.gessaman.com/)), configure the NEO Mesh broker in MQTT slot 2 from the CLI. This leaves the broker in slot 1 untouched.
+
+If your device supports a third MQTT slot, you can use `mqtt3` instead of `mqtt2` in the commands below and keep slot 2 free.
+
+```txt
+set mqtt2.preset none
+set mqtt2.audience
+set mqtt2.filter
+set mqtt2.preset custom
+set mqtt2.server mqtt.neomesh.org
+set mqtt2.port 1883
+set mqtt2.username neomesh
+set mqtt2.password meshneo
+set mqtt.iata CLE
+set mqtt.status on
+set mqtt.packets on
+```
+
+Check it with:
+
+```txt
+get mqtt2.preset
+get mqtt2.server
+get mqtt2.port
+get mqtt2.topic
+get mqtt.iata
+get mqtt.status
+```
+
 ### Other observer setups
 
 If your observer uses different software or firmware, add a second MQTT broker using the values above and leave its topic settings at the defaults.
