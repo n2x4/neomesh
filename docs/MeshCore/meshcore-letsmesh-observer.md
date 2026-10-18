@@ -28,6 +28,50 @@ To set up your own observer, follow the LetsMesh onboarding instructions:
 
 - https://analyzer.letsmesh.net/observer/onboard
 
+## Add the NEO Mesh Broker
+
+Once your observer is reporting to LetsMesh, add the NEO Mesh MQTT broker as a second broker so the same packets also feed NEO Mesh tools like the [Live Map](https://corescope.neomesh.org). Keep LetsMesh configured as-is.
+
+NEO Mesh MeshCore broker:
+
+- **Hostname:** `mqtt.neomesh.org`
+- **Port:** `1883` (plain MQTT over TCP, no TLS)
+- **Username:** `neomesh`
+- **Password:** `meshneo`
+- **Topics:** leave at the defaults (`meshcore/{IATA}/{PUBLIC_KEY}/...`)
+
+### meshcoretomqtt
+
+If your observer uses [meshcoretomqtt](https://github.com/Cisien/meshcoretomqtt), add a broker block to your user config (requires root):
+
+```bash
+sudo vim /etc/mctomqtt/config.d/99-user.toml
+```
+
+```toml
+[[broker]]
+name = "neomesh"
+enabled = true
+server = "mqtt.neomesh.org"
+port = 1883
+
+[broker.auth]
+method = "password"
+username = "neomesh"
+password = "meshneo"
+```
+
+Brokers are merged by `name`, so this adds NEO Mesh alongside your LetsMesh brokers rather than replacing them. Make sure `iata` under `[general]` is set to `CLE`, then restart the service and confirm both brokers connect:
+
+```bash
+sudo systemctl restart mctomqtt
+sudo journalctl -u mctomqtt -f
+```
+
+### Other observer setups
+
+If your observer uses different software or firmware, add a second MQTT broker using the values above and leave its topic settings at the defaults.
+
 
 ## MeshMapper + Wardriving
 
