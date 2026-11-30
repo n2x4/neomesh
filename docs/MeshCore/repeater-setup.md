@@ -115,12 +115,6 @@ reboot
 
 ## Step 4: Identity, name, and security
 
-### Pick a unique prefix
-
-MeshCore uses the first hex characters of the public key as a short node ID. Two repeaters sharing a prefix make paths and debugging confusing. Check prefixes already in use (the `CLE` region on the [analyzer repeater list](https://analyzer.letsmesh.net/nodes/repeaters), or `/prefix-list` in `#meshcore-general` on Discord), then generate and set a non-colliding key.
-
-The full procedure is in [MeshCore Repeater Collisions](./meshcore-collisions.md). Do this **before** deploying — changing the key later changes the repeater's identity, and anything that references the old public key will need updating.
-
 ### Name
 
 ```txt
@@ -171,7 +165,17 @@ The reply is `> 1`. No reboot is needed. See [Switch to 2-Byte Hashes](/2byte) f
 
 ---
 
-## Step 6: Verify
+## Step 6: Add rxdelay
+
+This gives stronger signals higher priority for processing packets. It helps prevent redundant transmissions.
+
+```txt
+set rxdelay 3
+```
+
+---
+
+## Step 7: Verify
 
 Send a flood advert so the mesh learns about the repeater:
 
@@ -190,7 +194,7 @@ Not appearing on a map does not necessarily mean the repeater is not transmittin
 
 ---
 
-## Step 7: Save a rebuild kit
+## Step 8: Save a rebuild kit
 
 Keep a small "rebuild kit" for each repeater in a password manager:
 
@@ -222,6 +226,7 @@ set lat <latitude>
 set lon <longitude>
 password <new-admin-password>
 set path.hash.mode 1
+set rxdelay 3
 reboot
 advert
 ```
